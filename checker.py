@@ -8,6 +8,8 @@ import os, sys, json, re, smtplib
 from email.mime.text import MIMEText
 from pathlib import Path
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 BASE_DIR = Path(__file__).resolve().parent
 STATE_FILE = BASE_DIR / "state.json"
@@ -53,8 +55,10 @@ def fetch_showtimes(event_code, region_slug, date_code):
     region_code, slug, lat, lon, geohash = REGIONS[region_slug]
 
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
         "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Accept-Encoding": "gzip, deflate, br",
         "Referer": f"https://in.bookmyshow.com/movies/{slug}/buytickets/{event_code}/",
         "x-app-code": "WEB",
         "x-region-code": region_code,
@@ -62,6 +66,7 @@ def fetch_showtimes(event_code, region_slug, date_code):
         "x-geohash": geohash,
         "x-latitude": str(lat),
         "x-longitude": str(lon),
+        "Connection": "keep-alive",
     }
     params = {
         "eventCode": event_code,
@@ -72,8 +77,15 @@ def fetch_showtimes(event_code, region_slug, date_code):
         "lon": str(lon),
     }
     url = "https://in.bookmyshow.com/api/movies-data/v4/showtimes-by-event/primary-dynamic"
+
+    session = requests.Session()
+    retry = Retry(total=3, backoff_factor=1.5, status_forcelist=[429, 500, 502, 503, 504], allowed_methods=["GET"])
+    adapter = HTTPAdapter(max_retries=retry)
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
+
     try:
-        r = requests.get(url, headers=headers, params=params, timeout=20)
+        r = session.get(url, headers=headers, params=params, timeout=20)
         r.raise_for_status()
         return r.json()
     except requests.RequestException as exc:
