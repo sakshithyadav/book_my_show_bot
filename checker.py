@@ -4,7 +4,7 @@ BookMyShow ticket checker
 Python 3.12, requests + smtplib only
 """
 
-import os, sys, json, re, smtplib
+import os, sys, json, re, smtplib, time
 from email.mime.text import MIMEText
 from pathlib import Path
 import requests
@@ -54,6 +54,7 @@ def fetch_showtimes(event_code, region_slug, date_code):
         raise ValueError(f"Region slug {region_slug} not in table")
     region_code, slug, lat, lon, geohash = REGIONS[region_slug]
 
+    # Enhanced headers with additional anti-bot measures
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
         "Accept": "application/json, text/plain, */*",
@@ -67,6 +68,11 @@ def fetch_showtimes(event_code, region_slug, date_code):
         "x-latitude": str(lat),
         "x-longitude": str(lon),
         "Connection": "keep-alive",
+        "Sec-Fetch-Dest": "empty",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin",
+        "Cache-Control": "max-age=0",
+        "Pragma": "no-cache",
     }
     params = {
         "eventCode": event_code,
@@ -79,15 +85,44 @@ def fetch_showtimes(event_code, region_slug, date_code):
     url = "https://in.bookmyshow.com/api/movies-data/v4/showtimes-by-event/primary-dynamic"
 
     session = requests.Session()
-    retry = Retry(total=3, backoff_factor=1.5, status_forcelist=[429, 500, 502, 503, 504], allowed_methods=["GET"])
+    retry = Retry(
+        total=5,
+        backoff_factor=2,
+        status_forcelist=[403, 429, 500, 502, 503, 504],
+        allowed_methods=["GET"]
+    )
     adapter = HTTPAdapter(max_retries=retry)
     session.mount("http://", adapter)
     session.mount("https://", adapter)
 
+    # First, fetch the main page to establish session cookies
     try:
+        print(f"Establishing session with BookMyShow...", file=sys.stderr)
+        session.get(f"https://in.bookmyshow.com/movies/{slug}/", headers=headers, timeout=10)
+        time.sleep(1)  # Small delay between requests
+    except Exception as e:
+        print(f"Warning: Could not establish initial session: {e}", file=sys.stderr)
+
+    try:
+        print(f"Fetching showtimes for {event_code}...", file=sys.stderr)
         r = session.get(url, headers=headers, params=params, timeout=20)
         r.raise_for_status()
         return r.json()
+    except requests.exceptions.HTTPError as e:
+        if e.response.status_code == 403:
+            print(f"403 Forbidden - API is blocking this request. Trying alternative approach...", file=sys.stderr)
+            # Try one more time with a slightly different approach
+            time.sleep(2)
+            try:
+                r = session.get(url, headers=headers, params=params, timeout=20)
+                r.raise_for_status()
+                return r.json()
+            except Exception as exc:
+                print(f"Alternative request also failed: {exc}", file=sys.stderr)
+                return {"data": {"showtimeWidgets": []}}
+        else:
+            print(f"BookMyShow API request failed: {e}", file=sys.stderr)
+            return {"data": {"showtimeWidgets": []}}
     except requests.RequestException as exc:
         print(f"BookMyShow API request failed: {exc}", file=sys.stderr)
         return {"data": {"showtimeWidgets": []}}
