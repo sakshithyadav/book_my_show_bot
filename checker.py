@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""
+BookMyShow ticket checker
+Python 3.12, requests + smtplib only
+"""
+
+import os, sys, json, re, smtplib
+from email.mime.text import MIMEText
+from pathlib import Path
+import requests
+
+BASE_DIR = Path(__file__).resolve().parent
+STATE_FILE = BASE_DIR / "state.json"
+NOTIFY_ONCE = os.environ.get("NOTIFY_ONCE", "false").lower() == "true"
+
+def load_state():
+    if not os.path.exists(STATE_FILE):
+        return {"notified": False}
+    with open(STATE_FILE, "r") as f:
+        return json.load(f)
+
+def save_state(state):
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(STATE_FILE, "w") as f:
+        json.dump(state, f, indent=2)
+
+def parse_event_info(bms_url):
+    # Extract eventCode and region slug
+    m = re.search(r"(ET\d{6,})", bms_url)
+    if not m:
+        raise ValueError("Could not parse eventCode from URL")
+    event_code = m.group(1)
+    slug_match = re.search(r"/movies/([^/]+)/", bms_url)
+    if not slug_match:
+        raise ValueError("Could not parse region slug from URL")
+    region_slug = slug_match.group(1)
+    return event_code, region_slug
+
+REGIONS = {
+    "hyderabad": ("HYD","hyderabad",17.385,78.487,"tep"),
+    "mumbai": ("MUMBAI","mumbai",19.076,72.878,"te7"),
+    "delhi-ncr": ("NCR","delhi-ncr",28.613,77.209,"ttn"),
+    "bengaluru": ("BANG","bengaluru",12.972,77.594,"tdr"),
+    "chennai": ("CHEN","chennai",13.056,80.206,"tf3"),
+    "kolkata": ("KOLK","kolkata",22.573,88.364,"tun"),
+    "pune": ("PUNE","pune",18.520,73.856,"te2"),
+    "kochi": ("KOCH","kochi",9.932,76.267,"t9z"),
+}
+
+def fetch_showtimes(event_code, region_slug, date_code):
+    if region_slug not in REGIONS:
+        raise ValueError(f"Region slug {region_slug} not in table")
+    region_code, slug, lat, lon, geohash = REGIONS[region_slug]
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0",
+        "Accept": "application/json, text/plain, */*",
+        "Referer": f"https://in.bookmyshow.com/movies/{slug}/buytickets/{event_code}/",
+        "x-app-code": "WEB",
+        "x-region-code": region_code,
+        "x-region-slug": slug,
+        "x-geohash": geohash,
+        "x-latitude": str(lat),
+        "x-longitude": str(lon),
+    }
+    params = {
+        "eventCode": event_code,
+        "dateCode": date_code,
+        "regionCode": region_code,
+        "isDesktop": "true",
+        "lat": str(lat),
+        "lon": str(lon),
+    }
+    url = "https://in.bookmyshow.com/api/movies-data/v4/showtimes-by-event/primary-dynamic"
+    r = requests.get(url, headers=headers, params=params, timeout=15)
+    r.raise_for_status()
+    return r.json()
+
+def normalize_text(value):
+    return re.sub(r"[^a-z0-9]+", "", str(value).lower())
+
+
+def matches_target_time(showtime_title, target_times):
+    if not target_times:
+        return True
+    title = showtime_title.lower()
+    for target in target_times:
+        if not target:
+            continue
+        normalized_target = re.sub(r"[^a-z0-9]+", "", target.lower())
+        normalized_title = re.sub(r"[^a-z0-9]+", "", title)
+        if normalized_target and normalized_target in normalized_title:
+            return True
+    return False
+
+
+def check_availability(data, theater_substr, target_times):
+    widgets = data.get("data", {}).get("showtimeWidgets", [])
+    for w in widgets:
+        if w.get("type") != "groupList":
+            continue
+        for g in w.get("data", []):
+            if g.get("type") != "venueGroup":
+                continue
+            for v in g.get("data", []):
+                if v.get("type") != "venue-card":
+                    continue
+                venue_name = v.get("additionalData", {}).get("venueName", "")
+                normalized_venue = normalize_text(venue_name)
+                normalized_theater = normalize_text(theater_substr)
+                if normalized_theater not in normalized_venue:
+                    continue
+
+                for st in v.get("showtimes", []):
+                    title = st.get("title", "")
+                    cats = st.get("additionalData", {}).get("categories", [])
+                    has_availability = any(str(c.get("availStatus")) in ("1", "2", "3") for c in cats)
+                    if not has_availability:
+                        continue
+
+                    if target_times and not matches_target_time(title, target_times):
+                        continue
+
+                    return venue_name, title
+    return None, None
+
+def send_email(sender, app_password, recipient, venue, date_code, showtime):
+    body = f"Booking open for the requested show!\n\nTheater: {venue}\nDate: {date_code}\nTime: {showtime}\n\nThis alert is for the 7:45 PM show."
+    msg = MIMEText(body)
+    msg["Subject"] = "BookMyShow Alert"
+    msg["From"] = sender
+    msg["To"] = recipient
+
+    with smtplib.SMTP("smtp.gmail.com",587) as server:
+        server.starttls()
+        server.login(sender, app_password)
+        server.send_message(msg)
+
+def main():
+    bms_url = os.environ["BMS_URL"]
+    theater_name = os.environ["THEATER_NAME"]
+    target_date = os.environ["TARGET_DATE"]
+    target_time = os.environ.get("TARGET_TIME", "").split("|") if os.environ.get("TARGET_TIME") else []
+    email_address = os.environ["EMAIL_ADDRESS"]
+    email_password = os.environ["EMAIL_PASSWORD"]  # Gmail App Password
+    email_to = os.environ.get("EMAIL_TO", email_address)
+
+    state = load_state()
+    if NOTIFY_ONCE and state.get("notified"):
+        print("Already notified, exiting.")
+        return
+
+    event_code, region_slug = parse_event_info(bms_url)
+    data = fetch_showtimes(event_code, region_slug, target_date)
+    venue, showtime = check_availability(data, theater_name, target_time)
+    if venue:
+        if not email_password or "YOUR_APP_PASSWORD" in email_password.upper():
+            raise RuntimeError("Set EMAIL_PASSWORD to your real Gmail app password before sending email.")
+        send_email(email_address, email_password, email_to, venue, target_date, showtime)
+        state["notified"] = True
+        save_state(state)
+        print("Notification sent.")
+    else:
+        print("No availability yet.")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)

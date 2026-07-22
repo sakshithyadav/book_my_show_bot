@@ -1,0 +1,740 @@
+{
+  "ShowDetails": [
+    {
+      "Date": "20260727",
+      "Event": {
+        "EventTitle": "The Odyssey",
+        "EventDuration": "",
+        "ChildEvents": [
+          {
+            "EventTitle": "The Odyssey",
+            "Event_strIsDefault": "Y",
+            "ReviewUrl": "",
+            "EventType": "MT",
+            "EventLang": "English",
+            "EventName": "The Odyssey - English",
+            "EventGenre": "Action|Adventure|Drama|Fantasy",
+            "EventCensor": "A",
+            "Synopsis": "",
+            "EventCode": "ET00452034",
+            "EventDimension": "2D",
+            "Starring": "Matt Damon, Zendaya, Anne Hathaway, Lupita Nyong`o",
+            "EventIsAtmosEnabled": "N",
+            "Event_strPopUpDesc": "",
+            "EventUrl": "the-odyssey",
+            "EventRating": "0",
+            "TrailerUrl": "https://www.youtube.com/watch?v=f_bKjZeJBBI"
+          },
+          {
+            "EventTitle": "The Odyssey (Telugu)",
+            "Event_strIsDefault": "N",
+            "ReviewUrl": "",
+            "EventType": "MT",
+            "EventLang": "Telugu",
+            "EventName": "The Odyssey (Telugu) - Telugu",
+            "EventGenre": "Action|Adventure|Drama|Fantasy",
+            "EventCensor": "A",
+            "Synopsis": "",
+            "EventCode": "ET00480550",
+            "EventDimension": "2D",
+            "Starring": "Matt Damon, Zendaya, Anne Hathaway, Lupita Nyong`o",
+            "EventIsAtmosEnabled": "N",
+            "Event_strPopUpDesc": "",
+            "EventUrl": "the-odyssey-telugu",
+            "EventRating": "0",
+            "TrailerUrl": "https://www.youtube.com/watch?v=tEmspyHHIZE"
+          },
+          {
+            "EventTitle": "The Odyssey (DOLBY CINEMA 2D)",
+            "Event_strIsDefault": "N",
+            "ReviewUrl": "",
+            "EventType": "MT",
+            "EventLang": "English",
+            "EventName": "The Odyssey (DOLBY CINEMA 2D) - English",
+            "EventGenre": "Action|Adventure|Drama|Fantasy",
+            "EventCensor": "A",
+            "Synopsis": "",
+            "EventCode": "ET00504055",
+            "EventDimension": "DOLBY CINEMA 2D",
+            "Starring": "Matt Damon, Zendaya, Anne Hathaway, Lupita Nyong`o",
+            "EventIsAtmosEnabled": "N",
+            "Event_strPopUpDesc": "",
+            "EventUrl": "the-odyssey-dolby-cinema-2d",
+            "EventRating": "0",
+            "TrailerUrl": "https://www.youtube.com/watch?v=f_bKjZeJBBI"
+          },
+          {
+            "EventTitle": "The Odyssey (Hindi)",
+            "Event_strIsDefault": "N",
+            "ReviewUrl": "",
+            "EventType": "MT",
+            "EventLang": "Hindi",
+            "EventName": "The Odyssey (Hindi) - Hindi",
+            "EventGenre": "Action|Adventure|Drama|Fantasy",
+            "EventCensor": "A",
+            "Synopsis": "",
+            "EventCode": "ET00480548",
+            "EventDimension": "2D",
+            "Starring": "Matt Damon, Zendaya, Anne Hathaway, Lupita Nyong`o",
+            "EventIsAtmosEnabled": "N",
+            "Event_strPopUpDesc": "",
+            "EventUrl": "the-odyssey-hindi",
+            "EventRating": "0",
+            "TrailerUrl": "https://www.youtube.com/watch?v=MIjsrWpkXhg"
+          },
+          {
+            "EventTitle": "The Odyssey (4DX)",
+            "Event_strIsDefault": "N",
+            "ReviewUrl": "",
+            "EventType": "MT",
+            "EventLang": "English",
+            "EventName": "The Odyssey (4DX) - English",
+            "EventGenre": "Action|Adventure|Drama|Fantasy",
+            "EventCensor": "A",
+            "Synopsis": "",
+            "EventCode": "ET00505322",
+            "EventDimension": "4DX",
+            "Starring": "Matt Damon, Zendaya, Anne Hathaway, Lupita Nyong`o",
+            "EventIsAtmosEnabled": "N",
+            "Event_strPopUpDesc": "",
+            "EventUrl": "the-odyssey-4dx",
+            "EventRating": "0",
+            "TrailerUrl": "https://www.youtube.com/watch?v=f_bKjZeJBBI"
+          },
+          {
+            "EventTitle": "The Odyssey (HDR by Barco)",
+            "Event_strIsDefault": "N",
+            "ReviewUrl": "",
+            "EventType": "MT",
+            "EventLang": "English",
+            "EventName": "The Odyssey (HDR by Barco) - English",
+            "EventGenre": "Action|Adventure|Drama|Fantasy",
+            "EventCensor": "A",
+            "Synopsis": "",
+            "EventCode": "ET00506460",
+            "EventDimension": "HDR By Barco",
+            "Starring": "Matt Damon, Zendaya, Anne Hathaway, Lupita Nyong`o",
+            "EventIsAtmosEnabled": "N",
+            "Event_strPopUpDesc": "",
+            "EventUrl": "the-odyssey-hdr-by-barco",
+            "EventRating": "0",
+            "TrailerUrl": "https://www.youtube.com/watch?v=f_bKjZeJBBI"
+          }
+        ],
+        "EventSynopsis": "",
+        "EventGenre": "",
+        "EventCensor": "",
+        "EventTag": "",
+        "EventGroup": "EG00449784",
+        "showInfoCoachmark": false,
+        "coachmark": {
+          "showMaxCount": 0,
+          "delay": 2800,
+          "imageUrl": [
+            "https://assets-in.bmscdn.com/moviesmaster/coachmark/show_info_overlay.png",
+            "https://assets-in.bmscdn.com/moviesmaster/coachmark/show_detail_overlay.png"
+          ]
+        }
+      },
+      "Venues": [
+        {
+          "SubRegSeq": "1",
+          "CouponIsAllowed": "N",
+          "AllowSales": "Y",
+          "Lng": "78.3439",
+          "Message": "<font color=#ff0000><strong>Dolby Cinema Format is subject to availability and content delivery by the distributor. The final screening format is at the discretion of the theater management.</strong></font>\n<font color=#ff0000><strong>Subtitles depend on the content provider, so they might not be available for every show</strong></font>\n<font color=`#000000`>Entry is allowed only 45 minutes before the show time.</font><br>1. Right Of Admission Reserved<br>\n2. Admit one only Valid for date show of issue only.<br>\n3. Tickets are required for children 3 years and older.<br>\n4. No entry for those under 18 years for A - Rated Movies<br>\n5. Schedules and rates may change without notice.<br>\n6. In the event of cancelled show only the cost of the ticket will be refunded. Not transferable or refundable Retain till the show is over<br>\n7. Allu Cineplex Cannot be held responsible for loss or damage of ticket.<br>\n8. No entry for patrons under the influence of alcohol or drugs.<br>\n9. Cinema reserves the right to cancel or modify showtimes without prior notice.<br>\n10. Out side Foods is strictly Prohibited.<br>\n11. ``Accessibility Information:\nAccessibility features such as Audio Description (AD), Closed Captions (CC), Same Language Captioning (SLC), and Indian Sign Language (ISL) may not be available for all movies/shows. Where available, the same will be indicated in the movie synopsis page.<br>\n12. Bags food helmets and handbags are not allowed use the baggage counter.",
+          "ShowSeatNo": "Y",
+          "SessCount": "0",
+          "VenueCode": "ALUC",
+          "SubRegCode": "HYD",
+          "TicketCancellation": "N",
+          "VenueInfoMessage": "Non-cancellable",
+          "ApplicableTimeFilters": [
+            "tf1"
+          ],
+          "SubRegName": "Hyderabad",
+          "UnpaidReleaseCutOff": "1 hr ",
+          "VenueLegends": ";CAR;FOD;",
+          "VenueOffers": "",
+          "CinemaCodFlag": "N",
+          "IsFullLayout": "Y",
+          "VenueAdd": "Plot 20, Adjacent to Allu Studios, Power Welfare Society, Narsingi, Hyderabad, Telangana 500075, India",
+          "VenueApp": "VS",
+          "MessageType": "AC",
+          "CodReleaseCutOff": "10 hrs ",
+          "IsFoodSales": "Y",
+          "VenueName": "ALLU Cinemas: Kokapet",
+          "ETicket": "Y",
+          "CinemaUnpaidFlag": "N",
+          "CinemaCopFlag": "N",
+          "BestSeatsAvail": "Y",
+          "CompCode": "ALCC",
+          "CopReleaseCutOff": "3 hrs ",
+          "MessageTitle": "Terms & Conditions",
+          "MTicket": "Y",
+          "CoupleSeats": "N",
+          "ShowTimes": [
+            {
+              "ShowDateTime": "202607270845",
+              "Attributes": "DOLBY CINEMA",
+              "ApplicableTimeFilters": [
+                "tf1"
+              ],
+              "MinPrice": "295.00",
+              "UpdatedMinPrice": null,
+              "SessionCopQuota": "0",
+              "EventCode": "ET00504055",
+              "SessionCodFlag": "N",
+              "CutOffDateTime": "202607270915",
+              "BestAvailableSeats": 0,
+              "CutOffFlag": "1",
+              "SessionCodQuota": "0",
+              "SessionId": "3288",
+              "BestBuy": "",
+              "SessionCopFlag": "N",
+              "Availability": "A",
+              "AvailStatus": "2",
+              "ShowTime": "08:45 AM",
+              "SessionPopUpDesc": "",
+              "Categories": [
+                {
+                  "PercentAvail": "0",
+                  "PriceCode": "0001",
+                  "AdditionalData": "0",
+                  "CurPrice": "350.00",
+                  "UpdatedPrice": null,
+                  "AreaCatCode": "0000000002",
+                  "AvailStatus": "0",
+                  "MaxSeats": "22",
+                  "BestAvailableSeats": "0",
+                  "SeatLayout": "Y",
+                  "PriceDesc": "PLATINUM",
+                  "SeatsAvail": "0",
+                  "CategoryRange": "",
+                  "intCategoryMaxTickets": "0"
+                },
+                {
+                  "PercentAvail": "0",
+                  "PriceCode": "0003",
+                  "AdditionalData": "0",
+                  "CurPrice": "350.00",
+                  "UpdatedPrice": null,
+                  "AreaCatCode": "0000000004",
+                  "AvailStatus": "0",
+                  "MaxSeats": "31",
+                  "BestAvailableSeats": "0",
+                  "SeatLayout": "Y",
+                  "PriceDesc": "DIRECTOR CHOICE",
+                  "SeatsAvail": "0",
+                  "CategoryRange": "",
+                  "intCategoryMaxTickets": "0"
+                },
+                {
+                  "PercentAvail": "27",
+                  "PriceCode": "0002",
+                  "AdditionalData": "0",
+                  "CurPrice": "295.00",
+                  "UpdatedPrice": null,
+                  "AreaCatCode": "0000000003",
+                  "AvailStatus": "2",
+                  "MaxSeats": "285",
+                  "BestAvailableSeats": "0",
+                  "SeatLayout": "Y",
+                  "PriceDesc": "GOLD",
+                  "SeatsAvail": "77",
+                  "CategoryRange": "",
+                  "intCategoryMaxTickets": "6"
+                },
+                {
+                  "PercentAvail": "78",
+                  "PriceCode": "0004",
+                  "AdditionalData": "0",
+                  "CurPrice": "295.00",
+                  "UpdatedPrice": null,
+                  "AreaCatCode": "0000000005",
+                  "AvailStatus": "3",
+                  "MaxSeats": "309",
+                  "BestAvailableSeats": "0",
+                  "SeatLayout": "Y",
+                  "PriceDesc": "GOLD.",
+                  "SeatsAvail": "244",
+                  "CategoryRange": "",
+                  "intCategoryMaxTickets": "6"
+                }
+              ],
+              "ShowDateCode": "20260727",
+              "SessionUnpaidFlag": "N",
+              "CoupleSeats": "N",
+              "SessionUnpaidQuota": "0",
+              "IsAtmosEnabled": "N",
+              "MaxPrice": "350.00",
+              "UpdatedMaxPrice": null,
+              "Offers": null,
+              "ApplicablePriceFilters": [
+                "pf3",
+                "pf4"
+              ],
+              "ShowTimeCode": "0845",
+              "SessionSubTitle": "",
+              "CategoryRange": "",
+              "SessionSubTitleAcronym": "",
+              "bottomSheetData": {
+                "header": {
+                  "backgroundColor": "#EBF0FF",
+                  "text": [
+                    {
+                      "components": [
+                        {
+                          "type": "text",
+                          "styleId": "title",
+                          "text": "English \u2022 DOLBY CINEMA 2D | DOLBY CINEMA"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "showCutOffBottomsheet": true
+            }
+          ],
+          "UnpaidMaxQuantity": "4",
+          "IsFullSeatLayout": "Y",
+          "ApplicablePriceFilters": [
+            "pf3",
+            "pf4"
+          ],
+          "IsNewCinema": "N",
+          "IsMultiplex": "Y",
+          "Lat": "17.3896",
+          "isVenueDown": false,
+          "CinemaIsOnlineNoTransactionMsg": "",
+          "tag": "",
+          "isFavourite": false,
+          "Offers": null,
+          "BMSOffer": null,
+          "PopUpDescription": "",
+          "SocialDistancingCompliant": "N",
+          "CinemaHasSocialDistancing": false,
+          "infoIcon": "https://in.bmscdn.com/moviemode/cinemaphotoshowcase/info.png",
+          "infoText": "INFO",
+          "distance": 0,
+          "distanceText": "",
+          "seatLegends": [
+            {
+              "status": "1",
+              "label": "Available",
+              "infoText": "",
+              "selectionText": ""
+            },
+            {
+              "status": "88",
+              "label": "Selected",
+              "infoText": "",
+              "selectionText": ""
+            },
+            {
+              "status": "2",
+              "label": "Sold",
+              "infoText": "",
+              "selectionText": ""
+            }
+          ]
+        }
+      ],
+      "mappedTimeFilter": {
+        "tf1": {
+          "StartTime": "00:00",
+          "StartTimeText": "12:00 AM",
+          "EndTime": "11:59",
+          "EndTimeText": "11:59 AM",
+          "Key": "tf1",
+          "Title": "Morning",
+          "PriceFilters": [
+            "pf3",
+            "pf4"
+          ],
+          "isDisabled": false,
+          "isPermanentlyDisabled": false
+        },
+        "tf2": {
+          "StartTime": "12:00",
+          "StartTimeText": "12:00 PM",
+          "EndTime": "15:59",
+          "EndTimeText": "3:59 PM",
+          "Key": "tf2",
+          "Title": "Afternoon",
+          "PriceFilters": [],
+          "isDisabled": true,
+          "isPermanentlyDisabled": true
+        },
+        "tf3": {
+          "StartTime": "16:00",
+          "StartTimeText": "4:00 PM",
+          "EndTime": "18:59",
+          "EndTimeText": "6:59 PM",
+          "Key": "tf3",
+          "Title": "Evening",
+          "PriceFilters": [],
+          "isDisabled": true,
+          "isPermanentlyDisabled": true
+        },
+        "tf4": {
+          "StartTime": "19:00",
+          "StartTimeText": "7:00 PM",
+          "EndTime": "23:59",
+          "EndTimeText": "11:59 PM",
+          "Key": "tf4",
+          "Title": "Night",
+          "PriceFilters": [],
+          "isDisabled": true,
+          "isPermanentlyDisabled": true
+        }
+      },
+      "mappedPriceFilter": {
+        "pf3": {
+          "Min": "0",
+          "Max": "300",
+          "Key": "pf3",
+          "TimeFilters": [
+            "tf1"
+          ],
+          "isDisabled": false
+        },
+        "pf4": {
+          "Min": "301",
+          "Max": "400",
+          "Key": "pf4",
+          "TimeFilters": [
+            "tf1"
+          ],
+          "isDisabled": false
+        }
+      },
+      "showTnCSeatLayout": true
+    }
+  ],
+  "ShowDatesArray": [
+    {
+      "DispDate": "Today, 22 Jul",
+      "DateCode": "20260722",
+      "Day": "Wednesday",
+      "Month": "July",
+      "Date": "22",
+      "Year": "2026",
+      "isDisabled": false
+    },
+    {
+      "DispDate": "Tomorrow, 23 Jul",
+      "DateCode": "20260723",
+      "Day": "Thursday",
+      "Month": "July",
+      "Date": "23",
+      "Year": "2026",
+      "isDisabled": false
+    },
+    {
+      "DispDate": "Friday, 24 Jul",
+      "DateCode": "20260724",
+      "Day": "Friday",
+      "Month": "July",
+      "Date": "24",
+      "Year": "2026",
+      "isDisabled": false
+    },
+    {
+      "DispDate": "Saturday, 25 Jul",
+      "DateCode": "20260725",
+      "Day": "Saturday",
+      "Month": "July",
+      "Date": "25",
+      "Year": "2026",
+      "isDisabled": false
+    },
+    {
+      "DispDate": "Sunday, 26 Jul",
+      "DateCode": "20260726",
+      "Day": "Sunday",
+      "Month": "July",
+      "Date": "26",
+      "Year": "2026",
+      "isDisabled": false
+    },
+    {
+      "DispDate": "Monday, 27 Jul",
+      "DateCode": "20260727",
+      "Day": "Monday",
+      "Month": "July",
+      "Date": "27",
+      "Year": "2026",
+      "isDisabled": false
+    },
+    {
+      "DispDate": "Tuesday, 28 Jul",
+      "DateCode": "20260728",
+      "Day": "Tuesday",
+      "Month": "July",
+      "Date": "28",
+      "Year": "2026",
+      "isDisabled": false
+    }
+  ],
+  "AllShowDatesDisabled": false,
+  "DownCinemasMessage": "Bookings for this cinema are not going through due to a connectivity issue with cinema. Please try again later or explore other cinemas.",
+  "BottomMessageWidget": {
+    "redirectionCTA": {}
+  },
+  "SeatLayoutMessageWidget": {
+    "label": "",
+    "imageURL": "",
+    "isDismissable": false
+  },
+  "AdUnitData": {
+    "id": "AD_MOVIE_SHOWTIMES_CARD",
+    "customFilters": {
+      "eventCode": "ET00504055",
+      "showDate": "20260727",
+      "genre": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy"
+      ],
+      "movieType": ""
+    },
+    "aspectRatio": 5
+  },
+  "DownCinemasTitle": "Sorry!",
+  "bottomCoachmarks": [
+    {
+      "text": "indicates subtitles language, if available",
+      "textColor": "#404040",
+      "backgroundColor": "#FFFFFF",
+      "startImageUrl": "https://assets-in.bmscdn.com/moviesmaster/coachmark/subtitle.png",
+      "endImageUrl": "",
+      "cta": {
+        "type": "close",
+        "text": "Got it",
+        "textColor": "#DC354B"
+      }
+    },
+    {
+      "text": "Mark Favourite Cinemas by tapping on the",
+      "textColor": "#404040",
+      "backgroundColor": "#FFFFFF",
+      "startImageUrl": "",
+      "endImageUrl": "https://assets-in.bmscdn.com/moviesmaster/coachmark/heart-off.png",
+      "cta": {
+        "type": "close",
+        "text": "Got it",
+        "textColor": "#DC354B"
+      }
+    }
+  ],
+  "meta": {
+    "styles": {
+      "title": {
+        "fontColor": "#404040",
+        "font": "small-medium"
+      },
+      "subtitle": {
+        "fontColor": "#404040",
+        "font": "small-regular"
+      }
+    }
+  },
+  "seatSelectorFooterText": {
+    "components": [
+      {
+        "type": "text",
+        "text": "Book the ",
+        "style": {
+          "font": "extra-tiny-regular"
+        }
+      },
+      {
+        "type": "image",
+        "imageUrl": "https://assets-in.bmscdn.com/moviesmaster/movies-showtimes/v4/best-seats/seat-layout-bestseat.png",
+        "style": {
+          "font": "extra-tiny-regular",
+          "imageVerticalAlignment": "bottom"
+        }
+      },
+      {
+        "type": "text",
+        "text": " Bestseller Seats ",
+        "style": {
+          "font": "extra-tiny-medium"
+        }
+      },
+      {
+        "type": "text",
+        "text": "in this cinema at no extra cost!",
+        "style": {
+          "font": "extra-tiny-regular"
+        }
+      }
+    ]
+  },
+  "bestSeatsDialogBox": {
+    "widgets": [
+      {
+        "type": "text",
+        "data": [
+          {
+            "text": "Bestseller seats",
+            "style": {
+              "font": "subtitle-large-bold",
+              "horizontalAlignment": "center"
+            }
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "data": [
+          {
+            "imageUrl": "https://assets-in.bmscdn.com/moviesmaster/movies-showtimes/v4/best-seats/seat-layout-dialog.png"
+          }
+        ],
+        "aspectRatio": "2"
+      },
+      {
+        "type": "text",
+        "data": [
+          {
+            "components": [
+              {
+                "type": "text",
+                "text": "Book the fastest selling seats at ",
+                "style": {
+                  "font": "small-medium",
+                  "fontColor": "#404040",
+                  "horizontalAlignment": "center"
+                }
+              },
+              {
+                "type": "text",
+                "text": "NO EXTRA COST!",
+                "style": {
+                  "font": "small-medium",
+                  "fontColor": "#5E8AFF",
+                  "horizontalAlignment": "center"
+                }
+              }
+            ],
+            "style": {
+              "horizontalAlignment": "center"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "showPriceWithoutDecimal": true,
+  "bestSeatCelebration": {
+    "styles": {
+      "footer-container-style": {
+        "backgroundColor": "#FFF1CC"
+      },
+      "footer-text": {
+        "font": "small-regular",
+        "fontColor": "#333333"
+      },
+      "post-animation-style": {
+        "font": "tiny-regular",
+        "fontColor": "#333333"
+      }
+    },
+    "bestSeatFooter": {
+      "styleId": "footer-container-style",
+      "data": [
+        {
+          "uuid": "BSC1",
+          "text": [
+            {
+              "uuid": "BSC2",
+              "styleId": "footer-text",
+              "text": "You have selected our bestselling seat(s)!"
+            }
+          ],
+          "image": {
+            "imageUrl": "https://assets-in.bmscdn.com/moviesmaster/movies-showtimes/v4/emoji.gif"
+          }
+        }
+      ],
+      "action": {
+        "textColor": "#FFFFFF",
+        "backgroundColor": "#EB4E62",
+        "cta": {
+          "type": "router",
+          "id": "proceedWithBookingFlow"
+        }
+      }
+    }
+  },
+  "showCutOffBottomSheet": {
+    "type": "bottomsheet",
+    "id": "showCutOffBottomSheet",
+    "additionalData": {
+      "bottomSheetData": {
+        "styles": {
+          "body-style": {
+            "font": "small-regular",
+            "fontColor": "#333333"
+          },
+          "headers-style": {
+            "font": "large-medium",
+            "fontColor": "#333333",
+            "lineMargin": "0,0,10,0"
+          }
+        },
+        "ctaData": [
+          {
+            "text": "Cancel",
+            "style": "secondary",
+            "cta": {
+              "id": "dismiss",
+              "type": "close",
+              "analytics": {
+                "event_action": "cancel",
+                "event_type": "click"
+              }
+            }
+          },
+          {
+            "text": "Continue",
+            "style": "primary",
+            "cta": {
+              "id": "showTimeRedirect",
+              "type": "router",
+              "analytics": {
+                "event_action": "continue",
+                "event_type": "click"
+              }
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "type": "text",
+            "data": [
+              {
+                "text": "Show Has Already Started",
+                "styleId": "headers-style"
+              },
+              {
+                "text": "The show that you have selected has already started. Do you wish to continue booking for it?",
+                "styleId": "body-style"
+              }
+            ]
+          }
+        ],
+        "analytics": {
+          "category": "show_started_alert",
+          "event_action": "view",
+          "event_type": "view"
+        }
+      }
+    }
+  }
+}
