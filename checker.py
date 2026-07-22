@@ -72,9 +72,13 @@ def fetch_showtimes(event_code, region_slug, date_code):
         "lon": str(lon),
     }
     url = "https://in.bookmyshow.com/api/movies-data/v4/showtimes-by-event/primary-dynamic"
-    r = requests.get(url, headers=headers, params=params, timeout=15)
-    r.raise_for_status()
-    return r.json()
+    try:
+        r = requests.get(url, headers=headers, params=params, timeout=20)
+        r.raise_for_status()
+        return r.json()
+    except requests.RequestException as exc:
+        print(f"BookMyShow API request failed: {exc}", file=sys.stderr)
+        return {"data": {"showtimeWidgets": []}}
 
 def normalize_text(value):
     return re.sub(r"[^a-z0-9]+", "", str(value).lower())
