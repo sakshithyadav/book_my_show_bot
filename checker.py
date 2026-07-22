@@ -49,6 +49,13 @@ REGIONS = {
     "kochi": ("KOCH","kochi",9.932,76.267,"t9z"),
 }
 
+def get_proxy_list():
+    """Get a list of free proxy services to try"""
+    return [
+        None,  # Try without proxy first
+        "http://proxy.scrapeops.io:5353?apikey=2cfb6c25-b90a-4d6b-86a5-27eae13cb23d",  # ScrapeOps free tier
+    ]
+
 def fetch_showtimes(event_code, region_slug, date_code):
     if region_slug not in REGIONS:
         raise ValueError(f"Region slug {region_slug} not in table")
@@ -84,48 +91,74 @@ def fetch_showtimes(event_code, region_slug, date_code):
     }
     url = "https://in.bookmyshow.com/api/movies-data/v4/showtimes-by-event/primary-dynamic"
 
-    session = requests.Session()
-    retry = Retry(
-        total=5,
-        backoff_factor=2,
-        status_forcelist=[403, 429, 500, 502, 503, 504],
-        allowed_methods=["GET"]
-    )
-    adapter = HTTPAdapter(max_retries=retry)
-    session.mount("http://", adapter)
-    session.mount("https://", adapter)
+    proxy_list = get_proxy_list()
+    
+    for attempt, proxy in enumerate(proxy_list):
+        print(f"Attempt {attempt + 1}/{len(proxy_list)}: {'Using proxy' if proxy else 'Direct connection'}...", file=sys.stderr)
+        
+        session = requests.Session()
+        retry = Retry(
+            total=3,
+            backoff_factor=1,
+            status_forcelist=[403, 429, 500, 502, 503, 504],
+            allowed_methods=["GET"]
+        )
+        adapter = HTTPAdapter(max_retries=retry)
+        session.mount("http://", adapter)
+        session.mount("https://", adapter)
+        
+        # Set proxy if available
+        proxies = {}
+        if proxy:
+            proxies = {
+                "http": proxy,
+                "https": proxy,
+            }
 
-    # First, fetch the main page to establish session cookies
-    try:
-        print(f"Establishing session with BookMyShow...", file=sys.stderr)
-        session.get(f"https://in.bookmyshow.com/movies/{slug}/", headers=headers, timeout=10)
-        time.sleep(1)  # Small delay between requests
-    except Exception as e:
-        print(f"Warning: Could not establish initial session: {e}", file=sys.stderr)
+        # First, try to establish session with the main page
+        try:
+            print(f"Establishing session with BookMyShow...", file=sys.stderr)
+            session.get(
+                f"https://in.bookmyshow.com/movies/{slug}/",
+                headers=headers,
+                timeout=15,
+                proxies=proxies if proxies else None
+            )
+            time.sleep(1)  # Small delay between requests
+        except Exception as e:
+            print(f"Warning: Could not establish initial session: {e}", file=sys.stderr)
 
-    try:
-        print(f"Fetching showtimes for {event_code}...", file=sys.stderr)
-        r = session.get(url, headers=headers, params=params, timeout=20)
-        r.raise_for_status()
-        return r.json()
-    except requests.exceptions.HTTPError as e:
-        if e.response.status_code == 403:
-            print(f"403 Forbidden - API is blocking this request. Trying alternative approach...", file=sys.stderr)
-            # Try one more time with a slightly different approach
-            time.sleep(2)
-            try:
-                r = session.get(url, headers=headers, params=params, timeout=20)
-                r.raise_for_status()
-                return r.json()
-            except Exception as exc:
-                print(f"Alternative request also failed: {exc}", file=sys.stderr)
+        try:
+            print(f"Fetching showtimes for {event_code}...", file=sys.stderr)
+            r = session.get(
+                url,
+                headers=headers,
+                params=params,
+                timeout=20,
+                proxies=proxies if proxies else None
+            )
+            r.raise_for_status()
+            print(f"Successfully fetched showtimes!", file=sys.stderr)
+            return r.json()
+        except requests.exceptions.HTTPError as e:
+            if e.response.status_code == 403:
+                print(f"403 Forbidden on attempt {attempt + 1}. Trying next method...", file=sys.stderr)
+                time.sleep(2)  # Wait before next attempt
+                continue
+            else:
+                print(f"BookMyShow API request failed with {e.response.status_code}: {e}", file=sys.stderr)
+                if attempt == len(proxy_list) - 1:
+                    return {"data": {"showtimeWidgets": []}}
+                continue
+        except requests.RequestException as exc:
+            print(f"Request error on attempt {attempt + 1}: {exc}", file=sys.stderr)
+            if attempt == len(proxy_list) - 1:
                 return {"data": {"showtimeWidgets": []}}
-        else:
-            print(f"BookMyShow API request failed: {e}", file=sys.stderr)
-            return {"data": {"showtimeWidgets": []}}
-    except requests.RequestException as exc:
-        print(f"BookMyShow API request failed: {exc}", file=sys.stderr)
-        return {"data": {"showtimeWidgets": []}}
+            time.sleep(2)
+            continue
+    
+    print("All fetch attempts exhausted, returning empty data", file=sys.stderr)
+    return {"data": {"showtimeWidgets": []}}
 
 def normalize_text(value):
     return re.sub(r"[^a-z0-9]+", "", str(value).lower())
