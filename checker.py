@@ -2,6 +2,7 @@
 """
 BookMyShow ticket checker
 Python 3.12, requests + smtplib only
+Uses Selenium as fallback for JavaScript-heavy APIs
 """
 
 import os, sys, json, re, smtplib, time
@@ -49,12 +50,64 @@ REGIONS = {
     "kochi": ("KOCH","kochi",9.932,76.267,"t9z"),
 }
 
-def get_proxy_list():
-    """Get a list of free proxy services to try"""
-    return [
-        None,  # Try without proxy first
-        "http://proxy.scrapeops.io:5353?apikey=2cfb6c25-b90a-4d6b-86a5-27eae13cb23d",  # ScrapeOps free tier
-    ]
+def fetch_showtimes_with_selenium(event_code, region_slug, date_code):
+    """Fallback: Use Selenium with headless Chrome to fetch data"""
+    try:
+        from selenium import webdriver
+        from selenium.webdriver.common.by import By
+        from selenium.webdriver.support.ui import WebDriverWait
+        from selenium.webdriver.support import expected_conditions as EC
+        from selenium.webdriver.chrome.options import Options
+        import json as json_lib
+    except ImportError:
+        print("Selenium not installed, skipping Selenium approach", file=sys.stderr)
+        return None
+
+    if region_slug not in REGIONS:
+        return None
+    
+    region_code, slug, lat, lon, geohash = REGIONS[region_slug]
+
+    try:
+        print("Attempting fetch with Selenium (headless browser)...", file=sys.stderr)
+        
+        # Set up Chrome options
+        chrome_options = Options()
+        chrome_options.add_argument("--headless")
+        chrome_options.add_argument("--no-sandbox")
+        chrome_options.add_argument("--disable-dev-shm-usage")
+        chrome_options.add_argument("--disable-gpu")
+        chrome_options.add_argument("--window-size=1920,1080")
+        chrome_options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
+
+        driver = webdriver.Chrome(options=chrome_options)
+        
+        # Build the API URL
+        url = f"https://in.bookmyshow.com/api/movies-data/v4/showtimes-by-event/primary-dynamic?eventCode={event_code}&dateCode={date_code}&regionCode={region_code}&isDesktop=true&lat={lat}&lon={lon}"
+        
+        print(f"Loading URL with Selenium: {url}", file=sys.stderr)
+        driver.get(url)
+        
+        # Wait for page to load and capture response
+        time.sleep(3)
+        
+        # Try to get the JSON data from the page
+        body = driver.find_element(By.TAG_NAME, "body").text
+        
+        driver.quit()
+        
+        # Parse JSON response
+        data = json_lib.loads(body)
+        print("Successfully fetched with Selenium!", file=sys.stderr)
+        return data
+        
+    except Exception as e:
+        print(f"Selenium approach failed: {e}", file=sys.stderr)
+        try:
+            driver.quit()
+        except:
+            pass
+        return None
 
 def fetch_showtimes(event_code, region_slug, date_code):
     if region_slug not in REGIONS:
@@ -68,6 +121,7 @@ def fetch_showtimes(event_code, region_slug, date_code):
         "Accept-Language": "en-US,en;q=0.9",
         "Accept-Encoding": "gzip, deflate, br",
         "Referer": f"https://in.bookmyshow.com/movies/{slug}/buytickets/{event_code}/",
+        "Origin": "https://in.bookmyshow.com",
         "x-app-code": "WEB",
         "x-region-code": region_code,
         "x-region-slug": slug,
@@ -81,6 +135,7 @@ def fetch_showtimes(event_code, region_slug, date_code):
         "Cache-Control": "max-age=0",
         "Pragma": "no-cache",
     }
+    
     params = {
         "eventCode": event_code,
         "dateCode": date_code,
@@ -91,72 +146,64 @@ def fetch_showtimes(event_code, region_slug, date_code):
     }
     url = "https://in.bookmyshow.com/api/movies-data/v4/showtimes-by-event/primary-dynamic"
 
-    proxy_list = get_proxy_list()
+    # Attempt 1: Direct connection
+    print("Attempt 1: Direct HTTP connection...", file=sys.stderr)
+    session = requests.Session()
+    retry = Retry(
+        total=2,
+        backoff_factor=1,
+        status_forcelist=[403, 429, 500, 502, 503, 504],
+        allowed_methods=["GET"]
+    )
+    adapter = HTTPAdapter(max_retries=retry)
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
     
-    for attempt, proxy in enumerate(proxy_list):
-        print(f"Attempt {attempt + 1}/{len(proxy_list)}: {'Using proxy' if proxy else 'Direct connection'}...", file=sys.stderr)
-        
-        session = requests.Session()
-        retry = Retry(
-            total=3,
-            backoff_factor=1,
-            status_forcelist=[403, 429, 500, 502, 503, 504],
-            allowed_methods=["GET"]
-        )
-        adapter = HTTPAdapter(max_retries=retry)
-        session.mount("http://", adapter)
-        session.mount("https://", adapter)
-        
-        # Set proxy if available
-        proxies = {}
-        if proxy:
-            proxies = {
-                "http": proxy,
-                "https": proxy,
-            }
+    try:
+        r = session.get(url, headers=headers, params=params, timeout=20)
+        print(f"Response status: {r.status_code}", file=sys.stderr)
+        r.raise_for_status()
+        print("Success with direct connection!", file=sys.stderr)
+        return r.json()
+    except Exception as e:
+        print(f"Direct connection failed: {e}", file=sys.stderr)
 
-        # First, try to establish session with the main page
-        try:
-            print(f"Establishing session with BookMyShow...", file=sys.stderr)
-            session.get(
-                f"https://in.bookmyshow.com/movies/{slug}/",
-                headers=headers,
-                timeout=15,
-                proxies=proxies if proxies else None
-            )
-            time.sleep(1)  # Small delay between requests
-        except Exception as e:
-            print(f"Warning: Could not establish initial session: {e}", file=sys.stderr)
+    # Attempt 2: Try with cookies from homepage
+    print("Attempt 2: Establishing session with homepage first...", file=sys.stderr)
+    try:
+        session.get(f"https://in.bookmyshow.com/", headers=headers, timeout=15)
+        time.sleep(1)
+        r = session.get(url, headers=headers, params=params, timeout=20)
+        print(f"Response status: {r.status_code}", file=sys.stderr)
+        r.raise_for_status()
+        print("Success after homepage session!", file=sys.stderr)
+        return r.json()
+    except Exception as e:
+        print(f"Homepage session approach failed: {e}", file=sys.stderr)
 
-        try:
-            print(f"Fetching showtimes for {event_code}...", file=sys.stderr)
-            r = session.get(
-                url,
-                headers=headers,
-                params=params,
-                timeout=20,
-                proxies=proxies if proxies else None
-            )
-            r.raise_for_status()
-            print(f"Successfully fetched showtimes!", file=sys.stderr)
-            return r.json()
-        except requests.exceptions.HTTPError as e:
-            if e.response.status_code == 403:
-                print(f"403 Forbidden on attempt {attempt + 1}. Trying next method...", file=sys.stderr)
-                time.sleep(2)  # Wait before next attempt
-                continue
-            else:
-                print(f"BookMyShow API request failed with {e.response.status_code}: {e}", file=sys.stderr)
-                if attempt == len(proxy_list) - 1:
-                    return {"data": {"showtimeWidgets": []}}
-                continue
-        except requests.RequestException as exc:
-            print(f"Request error on attempt {attempt + 1}: {exc}", file=sys.stderr)
-            if attempt == len(proxy_list) - 1:
-                return {"data": {"showtimeWidgets": []}}
-            time.sleep(2)
-            continue
+    # Attempt 3: Try with different User-Agent
+    print("Attempt 3: Trying with different User-Agent...", file=sys.stderr)
+    alt_headers = headers.copy()
+    alt_headers["User-Agent"] = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     
+    try:
+        session2 = requests.Session()
+        r = session2.get(url, headers=alt_headers, params=params, timeout=20)
+        print(f"Response status: {r.status_code}", file=sys.stderr)
+        r.raise_for_status()
+        print("Success with alternative User-Agent!", file=sys.stderr)
+        return r.json()
+    except Exception as e:
+        print(f"Alternative User-Agent failed: {e}", file=sys.stderr)
+
+    # Attempt 4: Selenium as last resort
+    print("Attempt 4: Using Selenium (headless browser)...", file=sys.stderr)
+    selenium_data = fetch_showtimes_with_selenium(event_code, region_slug, date_code)
+    if selenium_data:
+        print("Success with Selenium!", file=sys.stderr)
+        return selenium_data
+
+    # All attempts failed
     print("All fetch attempts exhausted, returning empty data", file=sys.stderr)
     return {"data": {"showtimeWidgets": []}}
 
