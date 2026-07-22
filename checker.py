@@ -136,6 +136,26 @@ def send_email(sender, app_password, recipient, venue, date_code, showtime):
         server.login(sender, app_password)
         server.send_message(msg)
 
+def normalize_date_code(value):
+    if not value:
+        return value
+    value = str(value).strip()
+    if re.fullmatch(r"\d{8}", value):
+        return value
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return value.replace("-", "")
+    if re.fullmatch(r"\d{2}-\d{2}-\d{4}", value):
+        day, month, year = value.split("-")
+        return f"{year}{month}{day}"
+    if re.fullmatch(r"\d{4}/\d{2}/\d{2}", value):
+        year, month, day = value.split("/")
+        return f"{year}{month}{day}"
+    if re.fullmatch(r"\d{2}/\d{2}/\d{4}", value):
+        day, month, year = value.split("/")
+        return f"{year}{month}{day}"
+    return value
+
+
 def main():
     required = {
         "BMS_URL": os.environ.get("BMS_URL"),
@@ -152,7 +172,7 @@ def main():
 
     bms_url = required["BMS_URL"]
     theater_name = required["THEATER_NAME"]
-    target_date = required["TARGET_DATE"]
+    target_date = normalize_date_code(required["TARGET_DATE"])
     target_time = required["TARGET_TIME"].split("|") if required["TARGET_TIME"] else []
     email_address = required["EMAIL_ADDRESS"]
     email_password = required["EMAIL_PASSWORD"]  # Gmail App Password
