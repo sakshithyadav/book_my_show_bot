@@ -137,13 +137,26 @@ def send_email(sender, app_password, recipient, venue, date_code, showtime):
         server.send_message(msg)
 
 def main():
-    bms_url = os.environ["BMS_URL"]
-    theater_name = os.environ["THEATER_NAME"]
-    target_date = os.environ["TARGET_DATE"]
-    target_time = os.environ.get("TARGET_TIME", "").split("|") if os.environ.get("TARGET_TIME") else []
-    email_address = os.environ["EMAIL_ADDRESS"]
-    email_password = os.environ["EMAIL_PASSWORD"]  # Gmail App Password
-    email_to = os.environ.get("EMAIL_TO", email_address)
+    required = {
+        "BMS_URL": os.environ.get("BMS_URL"),
+        "THEATER_NAME": os.environ.get("THEATER_NAME"),
+        "TARGET_DATE": os.environ.get("TARGET_DATE"),
+        "TARGET_TIME": os.environ.get("TARGET_TIME"),
+        "EMAIL_ADDRESS": os.environ.get("EMAIL_ADDRESS"),
+        "EMAIL_PASSWORD": os.environ.get("EMAIL_PASSWORD"),
+        "EMAIL_TO": os.environ.get("EMAIL_TO"),
+    }
+    missing = [name for name, value in required.items() if not value]
+    if missing:
+        raise RuntimeError(f"Missing required environment variables: {', '.join(missing)}")
+
+    bms_url = required["BMS_URL"]
+    theater_name = required["THEATER_NAME"]
+    target_date = required["TARGET_DATE"]
+    target_time = required["TARGET_TIME"].split("|") if required["TARGET_TIME"] else []
+    email_address = required["EMAIL_ADDRESS"]
+    email_password = required["EMAIL_PASSWORD"]  # Gmail App Password
+    email_to = required["EMAIL_TO"]
 
     state = load_state()
     if NOTIFY_ONCE and state.get("notified"):
